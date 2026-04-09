@@ -53,7 +53,11 @@ public class ReviewController {
         if (user.getId() != userId) {
             return ResponseEntity.badRequest().build();
         }
-        log.info("Review Controller: User:" + user.getEmail() + "requested an update for review with id: " + reviewId + " and text:" + updateReviewRequest.getReviewText());
+        log.info("Review Controller: User {} requested an update for review id {}", user.getEmail(), reviewId);
+        
+        log.debug("Update details for review {}: text length {}", reviewId, 
+             updateReviewRequest.getReviewText() != null ? 		updateReviewRequest.getReviewText().length() : 0);
+        
         ReviewResponse reviewResponse = reviewFacade.updateReview(reviewId, updateReviewRequest);
         return ResponseEntity.ok(reviewResponse);
     }
